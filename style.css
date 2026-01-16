@@ -1,16 +1,17 @@
-
 /* utilizzo box-sizing:border-box globamelmete per gestire in modo semplice i layout e per migliorare la compatibilità*/
 *{
     box-sizing: border-box;
 }
-
+/*aggiungo colore sfondo per tutte le pagine*/
 body{
     background-color: linen;
 }
+/*reset di padding e margini della nav*/
 nav{
     margin: 0;
     padding: 0;
 }
+/*lista di navigazione*/
 nav ul {
     display: flex;
     list-style: none;
@@ -35,23 +36,13 @@ nav ul li a {
    text-decoration:underline; 
 }
 
-
+/* stile del logo*/
 .logo {
     width: 100px;
     height: auto;
 }
 
-/*.header-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: linen;
-    padding: 20px 40px;
-    border: 1px solid darkslateblue;
-    border-radius: 12px;
-}*/
-
-
+/*stile uniforme dei campi del form*/
 input,
 textarea,
 select{
@@ -64,7 +55,7 @@ select{
     background-color: #fff;
     
 }
-
+/*adattamento per schermi piccoli*/
 @media (max-width: 480px) {
     input,
     textarea,
@@ -88,6 +79,7 @@ select{
 text-align: justify;
 line-height: 1.6;
 }
+/*contenitore principale della sezione privacy*/
 .privacy-container{
     max-width: 100%;
     margin: 2rem auto;
@@ -109,13 +101,14 @@ h2{
     font-size: 1.5rem;
     text-align: center;
 }
+/*etichetta dei form*/
 label{
     color: darkslateblue;
     font-size: 1rem;
     margin-bottom: 1rem;
     
 }
-
+/*creo il pulsante */
 button{
     background-color:darkslateblue;
     color: white;
@@ -132,6 +125,7 @@ button{
 button:hover{
     background-color:slateblue;
 }
+/*larghezza massima dei form*/
 form{
     max-width: 700px;
     margin-top: 2rem;
@@ -146,7 +140,7 @@ form{
     text-align: center;
     color:darkslateblue;
 }
-
+/*contenitore della gallery*/
   div.gallery {
     display: flex;
     flex-wrap: wrap;
@@ -165,7 +159,7 @@ form{
     border: 1px solid slateblue ;
     transform: scale(1.2);
   }
-  
+  /*immaginbi responsive*/
   div.gallery-item img {
     width: 100%;
     height: auto;
@@ -196,7 +190,7 @@ form{
 
     
    
-  
+  /*contenitore della header*/
       
   .header-container{
       align-items: center;
@@ -215,7 +209,7 @@ form{
       line-height: 1.8;
       color: #333;
       }
-
+/*contenitore delle card*/
   .cards-container{
         
             display: flex;
@@ -224,6 +218,7 @@ form{
                 justify-content: center;
         
   }
+  /*singole card */
     .card-prodotti{
         background-color:linen;
             border-radius: 8px;
@@ -263,35 +258,7 @@ form{
         flex-grow: 1;
 
     }
- /*.card{
-    background-color: linen;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    min-width: 300px;
-    width: 300px;
-    padding: 1rem;
-    flex: 0 0 calc(33.33% - 1.5rem);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    box-sizing: border-box;
- }
- /*.card a.download-button{
-    margin-top: auto;
-    align-self: center;
-}
-/*.download-button{
-    display: inline-block;
-        margin-top: 1rem;
-        padding: 0.6rem 1.2rem;
-        background-color: darkslateblue;
-        color: white;
-        border-radius: 6px;
-        text-decoration: none;
-        font-weight: bold;
-        transition: background-color 0.3s;
-}
+ 
 /*stile per gli stati hover dei pulsanti dove ho definito il colore di sfondo*/
 .download-button:hover {
     background-color: slateblue;
@@ -357,13 +324,7 @@ form{
 
 
 
-
-
-
-
-
-
-/* aggiungo i media query per renderlo responsive per i mobile*/
+/* aggiungo i media query per renderlo responsive per i mobile e tablet*/
 @media(max-width:768px){
     .header-container{
         flex-direction: row;
@@ -391,6 +352,7 @@ form{
         gap:15px;
     }
 }
+/*per smartphone*/
 @media (max-width:480px){
     input,
     textarea,
@@ -407,6 +369,8 @@ form{
     .header-container{
         flex-direction: column;
         padding: 0.8rem;
+        width: 100%;
+
     }
 }
 
@@ -436,3 +400,65 @@ form{
     object-fit: cover;
     margin-bottom: 2rem;
 }
+/*per il responsive delle card*/
+@media (max-width: 768px) {
+    .card,
+    .card-prodotti {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}
+/*per dispositivi touch*/
+@media (max-width: 768px) {
+    div.gallery-item {
+        width: calc(50% - 10px);
+    }
+
+    div.gallery-item:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 480px) {
+    div.gallery-item {
+        width: 100%;
+    }
+}
+/* nav per schermi orizzontali*/
+@media (max-width: 480px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+}
+/* sui mobile può essere troppo grande quindi lo rimpicciolisco*/
+@media (max-width: 480px) {
+    .valori {
+        padding: 40px 5%;
+    }
+
+    .valori h1 {
+        font-size: 26px;
+        margin-bottom: 30px;
+    }
+}
+/*aggiungo un'altra query affincvhè il bordo della nav si adegua*/
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        align-items: stretch; 
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
